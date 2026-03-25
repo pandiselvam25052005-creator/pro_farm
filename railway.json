@@ -4,6 +4,6 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "vendor/bin/heroku-php-apache2"
+    "startCommand": "vendor/bin/heroku-php-apache2 public/"
   }
 }
