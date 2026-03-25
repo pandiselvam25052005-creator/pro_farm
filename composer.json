@@ -1,0 +1,11 @@
+{
+    "name": "pro_farm/farming-management-system",
+    "description": "Smart Farming Management System",
+    "type": "project",
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "heroku/heroku-buildpack-php": "*"
+    }
+}

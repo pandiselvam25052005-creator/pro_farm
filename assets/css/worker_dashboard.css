@@ -1,0 +1,119 @@
+/* ================= GENERAL ================= */
+*{
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    background:#f4f6f9;
+}
+
+.main-content{
+    padding:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ================= CARDS ================= */
+.form-card,
+.table-card{
+    background:#fff;
+    border-radius:12px;
+    padding:20px 25px;
+    margin-bottom:25px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+
+.form-card h2,
+.table-card h2{
+    margin-bottom:18px;
+    font-size:20px;
+    color:#2c3e50;
+}
+
+/* ================= MY DETAILS ALIGNMENT ================= */
+.worker-form{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:15px 20px;
+}
+
+.worker-form input{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #dcdde1;
+    border-radius:8px;
+    background:#f8f9fa;
+    font-size:14px;
+    color:#2f3640;
+    font-weight:500;
+}
+
+.worker-form input:read-only{
+    background:#f1f3f5;
+    cursor:not-allowed;
+}
+
+/* Address full width */
+.worker-form input:nth-child(5){
+    grid-column:1 / -1;
+}
+
+/* ================= TABLE ================= */
+.workers-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+.workers-table th{
+    background:#2ecc71;
+    color:#fff;
+    padding:12px;
+    font-size:14px;
+    text-align:center;
+}
+
+.workers-table td{
+    padding:12px;
+    border-bottom:1px solid #eaeaea;
+    font-size:14px;
+    text-align:center;
+}
+
+.workers-table tr:hover{
+    background:#f7fdf9;
+}
+
+/* ================= BADGE ================= */
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    background:#3498db;
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    .worker-form{
+        grid-template-columns:1fr;
+    }
+}
+.logout-icon{
+    position:fixed;
+    top:15px;
+    right:20px;
+
+    font-size:22px;
+    color:#555;
+    text-decoration:none;
+
+    transition:0.2s;
+}
+
+.logout-icon:hover{
+    color:#e74c3c;
+}

@@ -1,0 +1,37 @@
+<?php
+session_start();
+include_once "../database/db.php";
+
+
+// Check if order ID is provided
+if(!isset($_GET['id']) || empty($_GET['id'])) {
+    header("Location: orders.php");
+    exit;
+}
+
+$order_id = intval($_GET['id']);
+
+// Get order details
+$order_query = mysqli_query($conn, 
+    "SELECT o.*, u.full_name, u.email, u.phone, a.* 
+     FROM orders o 
+     JOIN users u ON o.user_id = u.user_id 
+     LEFT JOIN user_addresses a ON o.address_id = a.address_id 
+     WHERE o.order_id = $order_id");
+
+if(mysqli_num_rows($order_query) == 0) {
+    header("Location: orders.php?error=notfound");
+    exit;
+}
+
+$order = mysqli_fetch_assoc($order_query);
+
+// Get order items
+$items = mysqli_query($conn, 
+    "SELECT oi.*, p.product_img 
+     FROM order_items oi 
+     LEFT JOIN farm_products p ON oi.product_id = p.product_id 
+     WHERE oi.order_id = $order_id");
+
+header("Location: orders.php?order=" . $order_id);
+exit;
